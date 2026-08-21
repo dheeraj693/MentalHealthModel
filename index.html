@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mental Health Signal — Student Wellness Analytics</title>
+<meta name="description" content="An AI-assisted wellness signal for students, built from daily rhythm: sleep, study, activity, and digital habits." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to assessment</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="wordmark">
+      <span class="wordmark__mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="28" height="28">
+          <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+          <path d="M4 14 Q 9 6, 12 14 T 20 14 L 24 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="wordmark__text">
+        <span class="wordmark__title">Mental Health Signal</span>
+        <span class="wordmark__subtitle">Student Wellness Analytics</span>
+      </span>
+    </div>
+    <div class="header-meta">
+      <p class="header-tagline">Understand the rhythm behind your everyday habits.</p>
+      <span class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span>AI Wellness Assessment</span>
+    </div>
+  </div>
+  <div class="header-rhythm" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path id="header-rhythm-path" d="M0,20 L1200,20" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </div>
+</header>
+
+<main id="main" class="dashboard">
+
+  <section class="panel panel--form" aria-labelledby="form-heading">
+    <div class="panel__intro">
+      <h1 id="form-heading">Your Wellness Profile</h1>
+      <p>Answer honestly — there are no right answers, only your own daily pattern.</p>
+    </div>
+
+    <form id="predict-form" novalidate>
+
+      <fieldset class="field-group">
+        <legend><span class="field-group__index">01</span> Profile</legend>
+        <div class="field-grid field-grid--3">
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" inputmode="numeric" min="10" max="100" step="1" placeholder="e.g. 21" required autocomplete="off" />
+            <p class="field__error" id="age-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="field__error" id="gender-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" placeholder="e.g. India" required autocomplete="off" />
+            <p class="field__error" id="country-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend><span class="field-group__index">02</span> Academic &amp; Digital Rhythm</legend>
+        <div class="field-grid field-grid--2">
+          <div class="field">
+            <label for="academic_level">Academic level</label>
+            <select id="academic_level" name="academic_level" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate">Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+              <option value="Postgraduate">Postgraduate</option>
+            </select>
+            <p class="field__error" id="academic_level-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="most_used_platform">Most-used platform</label>
+            <select id="most_used_platform" name="most_used_platform" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Twitter">Twitter / X</option>
+              <option value="Snapchat">Snapchat</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="field__error" id="most_used_platform-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="purpose_of_use">Primary purpose</label>
+            <select id="purpose_of_use" name="purpose_of_use" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education">Education</option>
+              <option value="Social Interaction">Social interaction</option>
+              <option value="Career/Networking">Career / networking</option>
+              <option value="News">News</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="field__error" id="purpose_of_use-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="avg_daily_usage_hours">Avg. daily screen time <span class="field__unit">hrs</span></label>
+            <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 5.5" required autocomplete="off" />
+            <p class="field__error" id="avg_daily_usage_hours-error" role="alert" hidden></p>
+          </div>
+          <div class="field field--span2">
+            <label for="daily_unlocks">Daily phone unlocks</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" inputmode="numeric" min="0" step="1" placeholder="e.g. 60" required autocomplete="off" />
+            <p class="field__error" id="daily_unlocks-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend><span class="field-group__index">03</span> Lifestyle</legend>
+        <div class="field-grid field-grid--3">
+          <div class="field">
+            <label for="study_hours">Study hours <span class="field__unit">/ day</span></label>
+            <input type="number" id="study_hours" name="study_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 6" required autocomplete="off" />
+            <p class="field__error" id="study_hours-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="physical_activity_hours">Physical activity <span class="field__unit">hrs</span></label>
+            <input type="number" id="physical_activity_hours" name="physical_activity_hours" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 1" required autocomplete="off" />
+            <p class="field__error" id="physical_activity_hours-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="sleep_hours_per_night">Sleep <span class="field__unit">hrs / night</span></label>
+            <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" inputmode="decimal" min="0" max="24" step="0.1" placeholder="e.g. 7" required autocomplete="off" />
+            <p class="field__error" id="sleep_hours_per_night-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="field field--stress">
+          <span id="stress-label" class="field__label-standalone">Stress level</span>
+          <div class="stress-control" id="stress_level_group" role="radiogroup" aria-labelledby="stress-label">
+            <button type="button" class="stress-option" data-value="Low" role="radio" aria-checked="false">Low</button>
+            <button type="button" class="stress-option" data-value="Medium" role="radio" aria-checked="false">Medium</button>
+            <button type="button" class="stress-option" data-value="High" role="radio" aria-checked="false">High</button>
+            <button type="button" class="stress-option" data-value="Very High" role="radio" aria-checked="false">Very High</button>
+          </div>
+          <input type="hidden" id="stress_level" name="stress_level" />
+          <p class="field__error" id="stress_level-error" role="alert" hidden></p>
+        </div>
+      </fieldset>
+
+      <div class="form-submit">
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-primary__label">Read My Wellness Signal</span>
+          <span class="btn-primary__spinner" aria-hidden="true"></span>
+        </button>
+        <p class="form-submit__hint">Takes about 30 seconds. Nothing you enter is stored.</p>
+      </div>
+    </form>
+  </section>
+
+  <aside class="panel panel--signal" aria-labelledby="signal-heading">
+    <div class="panel__intro">
+      <h2 id="signal-heading">Wellness Signal</h2>
+    </div>
+
+    <div class="signal-stage" aria-live="polite">
+
+      <div id="state-idle" class="signal-state signal-state--idle">
+        <div class="gauge gauge--idle" aria-hidden="true">
+          <svg viewBox="0 0 220 132">
+            <path class="gauge__track" d="M20,120 A90,90 0 0 1 200,120" />
+          </svg>
+          <div class="gauge__center">
+            <span class="gauge__idle-mark">—.–</span>
+          </div>
+        </div>
+        <p class="signal-state__title">Your signal is waiting</p>
+        <p class="signal-state__body">Complete the assessment on the left. Your wellness signal will appear here, drawn from your own rhythm.</p>
+      </div>
+
+      <div id="state-loading" class="signal-state signal-state--loading" hidden>
+        <div class="rhythm-loader" aria-hidden="true">
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+            <path id="loading-rhythm-path" d="M0,40 L300,40" fill="none" />
+          </svg>
+        </div>
+        <p class="signal-state__title signal-state__title--mono">ANALYZING YOUR RHYTHM</p>
+        <p class="signal-state__body">Reading your daily wellness signal…</p>
+      </div>
+
+      <div id="state-result" class="signal-state signal-state--result" hidden>
+        <div class="gauge" id="result-gauge">
+          <svg viewBox="0 0 220 132">
+            <path class="gauge__track" d="M20,120 A90,90 0 0 1 200,120" />
+            <path id="gauge-fill" class="gauge__fill" d="M20,120 A90,90 0 0 1 200,120" />
+            <g id="gauge-ticks" class="gauge__ticks"></g>
+          </svg>
+          <div class="gauge__center">
+            <span id="score-number" class="gauge__score">0.0</span>
+            <span class="gauge__scale">/ 10</span>
+          </div>
+        </div>
+
+        <p id="score-band" class="score-band"></p>
+        <p id="score-context" class="score-context"></p>
+
+        <div class="rhythm-result" aria-hidden="true">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+            <path id="result-rhythm-path" d="M0,30 L300,30" fill="none" />
+          </svg>
+        </div>
+
+        <div class="insights" id="insights-grid"></div>
+
+        <button type="button" id="reset-btn" class="btn-secondary">Run Another Assessment</button>
+      </div>
+
+      <div id="state-error" class="signal-state signal-state--error" hidden>
+        <p class="signal-state__title signal-state__title--error">Signal interrupted</p>
+        <p class="signal-state__body" id="error-message">Something went wrong while reading your signal.</p>
+        <details class="error-details">
+          <summary id="error-copy">Technical details</summary>
+          <pre id="error-detail-text"></pre>
+        </details>
+        <button type="button" id="error-retry-btn" class="btn-secondary">Try Again</button>
+      </div>
+
+    </div>
+  </aside>
+
+</main>
+
+<footer class="site-footer">
+  <p>Mental Health Signal is an educational assessment tool. It does not diagnose, treat, or replace advice from a qualified professional.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
